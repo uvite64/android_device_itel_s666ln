@@ -52,3 +52,6 @@ dontaudit kernel system_data_file:file read;
 
 # proc_compaction_proactiveness type
 type proc_compaction_proactiveness, fs_type, proc_type;
+
+# Backlight
+type vendor_sysfs_backlight, fs_type, sysfs_type;

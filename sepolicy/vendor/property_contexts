@@ -37,3 +37,6 @@ ro.vendor.tran.vibrator.option u:object_r:vendor_mtk_default_prop:s0
 
 # MNLD
 ro.vendor.lgsys.utype    u:object_r:vendor_mtk_mnld_prop:s0
+
+# Graphics
+vendor.hwc.drm.                u:object_r:vendor_hwc_drm_prop:s0

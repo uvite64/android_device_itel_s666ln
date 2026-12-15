@@ -1,0 +1,2 @@
+gpu_access(gpuservice)
+hal_client_domain(gpuservice, hal_graphics_allocator)
