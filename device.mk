@@ -221,9 +221,17 @@ PRODUCT_PACKAGES += \
     libmtkfmjni
 
 # Gatekeeper
+ifeq ($(TARGET_USES_PANFROST),true)
+TARGET_GATEKEEPER_HAL := software-aidl
+-include device/mainline/common/optional/gatekeeper-hal_software-aidl/product.mk
+else
 PRODUCT_PACKAGES += \
     android.hardware.gatekeeper@1.0-impl \
     android.hardware.gatekeeper@1.0-service
+
+PRODUCT_VENDOR_PROPERTIES += \
+    ro.hardware.gatekeeper=trustonic
+endif
 
 PRODUCT_PACKAGES += \
     libgatekeeper.vendor

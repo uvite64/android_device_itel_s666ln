@@ -90,9 +90,6 @@ ro.frp.pst=/dev/block/by-name/frp
 # FUSE passthrough
 persist.sys.fuse.passthrough.enable=true
 
-# Gatekeeper
-ro.hardware.gatekeeper=trustonic
-
 # Graphics
 debug.graphics.game_default_frame_rate.disabled=true
 debug.hwui.skia_tracing_enabled=false
