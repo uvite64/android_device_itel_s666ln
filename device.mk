@@ -275,7 +275,7 @@ PRODUCT_PACKAGES += \
     ueventd.mt6789.rc
 
 # Inherit common MediaTek IMS
-$(call inherit-product, vendor/mediatek/ims/ims.mk)
+$(call inherit-product-if-exists, vendor/mediatek/ims/ims.mk)
 
 # Keylayout
 PRODUCT_COPY_FILES += \
