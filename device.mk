@@ -162,6 +162,16 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     ANGLE
 
+ifeq ($(TARGET_USES_PANFROST),true)
+PRODUCT_VENDOR_PROPERTIES += \
+    ro.hardware.egl=mesa \
+    ro.hardware.vulkan=panfrost
+else
+PRODUCT_VENDOR_PROPERTIES += \
+    ro.hardware.egl=mali \
+    ro.hardware.vulkan=mali
+endif
+
 # DRM
 PRODUCT_PACKAGES += \
     com.android.hardware.drm.clearkey
