@@ -49,5 +49,25 @@
     "repository": "android_external_minigbm-upstream",
     "target_path": "external/minigbm-upstream",
     "branch": "lineage-24.0"
+  },
+  {
+    "repository": "android_external_libdisplay-info-upstream",
+    "target_path": "external/libdisplay-info-upstream",
+    "branch": "lineage-24.0"
+  },
+  {
+    "repository": "android_prebuilts_mesa-build-dep",
+    "target_path": "prebuilts/mesa-build-dep",
+    "branch": "lineage-24.0"
+  },
+  {
+    "repository": "android_external_alsa-lib",
+    "target_path": "external/mainline-hw-deps/alsa-lib",
+    "branch": "lineage-24.0"
+  },
+  {
+    "repository": "android_external_alsa-ucm-conf",
+    "target_path": "external/mainline-hw-deps/alsa-ucm-conf",
+    "branch": "lineage-24.0"
   }
 ]
