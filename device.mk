@@ -183,7 +183,9 @@ PRODUCT_PACKAGES += \
 
 PRODUCT_VENDOR_PROPERTIES += \
     ro.hardware.egl=mali \
-    ro.hardware.vulkan=mali
+    ro.hardware.vulkan=mali \
+    ro.hardware.gralloc=common \
+    ro.hardware.hwcomposer=mtk_common
 endif
 
 # DRM
