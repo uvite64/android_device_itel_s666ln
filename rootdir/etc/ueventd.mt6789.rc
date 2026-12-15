@@ -67,7 +67,8 @@
 /dev/mtk_hcp     0660 camera system
 
 # DRM node
-/dev/dri/card0            0660   system     system
+/dev/dri/card*            0660   system     graphics
+/dev/dri/renderD*         0666   system     graphics
 
 # add the read write right of ttyUSB*
 /dev/bus/usb/*     	  0660   root       usb
