@@ -1,0 +1,20 @@
+[
+  {
+    "remote": "github",
+    "repository": "uvite64/android_vendor_itel_s666ln",
+    "target_path": "vendor/itel/S666LN",
+    "branch": "lineage-24.0"
+  },
+  {
+    "remote": "github",
+    "repository": "uvite64/hardware_mediatek",
+    "target_path": "hardware/mediatek",
+    "branch": "seventeen"
+  },
+  {
+    "remote": "github",
+    "repository": "uvite64/device_mediatek_sepolicy_vndr",
+    "target_path": "device/mediatek/sepolicy_vndr",
+    "branch": "seventeen"
+  }
+]
