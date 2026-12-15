@@ -21,13 +21,15 @@ if [ -f $cfg_file ]; then
       "setprop") setprop $arg 1 ;;
       "enable") echo 1 > $arg ;;
       "modprobe")
-        case ${arg} in
-          "-b *" | "-b")
-            arg="-b $(cat /vendor/lib/modules/modules.load)" ;;
-          "*" | "")
-            arg="$(cat /vendor/lib/modules/modules.load)" ;;
-        esac
-        modprobe -a -d /vendor/lib/modules $arg ;;
+        if [ -f /vendor/lib/modules/modules.load ]; then
+          case ${arg} in
+            "-b *" | "-b")
+              arg="-b $(cat /vendor/lib/modules/modules.load)" ;;
+            "*" | "")
+              arg="$(cat /vendor/lib/modules/modules.load)" ;;
+          esac
+          modprobe -a -d /vendor/lib/modules $arg
+        fi ;;
     esac
   done < $cfg_file
 fi
