@@ -5,9 +5,8 @@
 #
 
 DEVICE_PATH := device/itel/S666LN
-KERNEL_PATH := $(DEVICE_PATH)-kernel
+KERNEL_PATH := $(DEVICE_PATH)/prebuilt-kernel
 CONFIGS_PATH := $(DEVICE_PATH)/configs
-COMMON_GKI_PATH := device/millennium/common-kernel
 
 # Architecture
 TARGET_ARCH := arm64
@@ -59,11 +58,11 @@ BOARD_KERNEL_CMDLINE += cgroup.memory=nokmem
 BOARD_KERNEL_CMDLINE += cgroup_disable=memory
 
 BOARD_KERNEL_PAGESIZE := 4096
-BOARD_KERNEL_BASE := 0x3fff8000
-BOARD_KERNEL_OFFSET := 0x00008000
-BOARD_RAMDISK_OFFSET := 0x26f08000
-BOARD_KERNEL_TAGS_OFFSET := 0x07c88000
-BOARD_DTB_OFFSET := 0x07c88000
+BOARD_KERNEL_BASE := 0x40000000
+BOARD_KERNEL_OFFSET := 0x00000000
+BOARD_RAMDISK_OFFSET := 0x26f00000
+BOARD_KERNEL_TAGS_OFFSET := 0x07c80000
+BOARD_DTB_OFFSET := 0x07c80000
 
 BOARD_MKBOOTIMG_ARGS += --kernel_offset $(BOARD_KERNEL_OFFSET)
 BOARD_MKBOOTIMG_ARGS += --ramdisk_offset $(BOARD_RAMDISK_OFFSET)
@@ -95,24 +94,9 @@ $(call soong_config_set_bool,lineage_health,charging_control_supports_bypass,tru
 
 # Kernel
 TARGET_NO_KERNEL_OVERRIDE := true
-LOCAL_KERNEL := $(COMMON_GKI_PATH)/chihiro/Image.gz
+LOCAL_KERNEL := $(KERNEL_PATH)/Image.gz
 PRODUCT_COPY_FILES += \
 	$(LOCAL_KERNEL):kernel
-
-# Kernel modules
-BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD := $(strip $(shell cat $(KERNEL_PATH)/ramdisk/modules.load))
-BOARD_VENDOR_RAMDISK_KERNEL_MODULES := $(addprefix $(KERNEL_PATH)/ramdisk/, $(BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD))
-
-# Also add recovery modules to vendor ramdisk
-BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD := $(strip $(shell cat $(KERNEL_PATH)/ramdisk/modules.load.recovery))
-RECOVERY_MODULES := $(addprefix $(KERNEL_PATH)/ramdisk/, $(BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD))
-
-# Prevent duplicated entries (to solve duplicated build rules problem)
-BOARD_VENDOR_RAMDISK_KERNEL_MODULES := $(sort $(BOARD_VENDOR_RAMDISK_KERNEL_MODULES) $(RECOVERY_MODULES))
-
-# Vendor modules (installed to vendor_dlkm)
-BOARD_VENDOR_KERNEL_MODULES_LOAD := $(strip $(shell cat $(KERNEL_PATH)/vendor_dlkm/modules.load))
-BOARD_VENDOR_KERNEL_MODULES := $(wildcard $(KERNEL_PATH)/vendor_dlkm/*.ko)
 
 # Graphics
 TARGET_USES_VULKAN := true
