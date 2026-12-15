@@ -54,8 +54,8 @@ BOARD_KERNEL_CMDLINE += androidboot.serialconsole=0
 BOARD_KERNEL_CMDLINE += sysctl.kernel.sched_pelt_multiplier=4
 BOARD_KERNEL_CMDLINE += rcupdate.rcu_expedited=1 rcu_nocbs=all
 BOARD_KERNEL_CMDLINE += log_buf_len=1024K
+BOARD_KERNEL_CMDLINE += firmware_class.path=/vendor/firmware
 BOARD_KERNEL_CMDLINE += cgroup.memory=nokmem
-BOARD_KERNEL_CMDLINE += cgroup_disable=memory
 
 BOARD_KERNEL_PAGESIZE := 4096
 BOARD_KERNEL_BASE := 0x40000000
@@ -101,6 +101,20 @@ PRODUCT_COPY_FILES += \
 # Graphics
 TARGET_USES_VULKAN := true
 TARGET_USES_PANFROST := true
+
+ifeq ($(TARGET_USES_PANFROST),true)
+TARGET_GRAPHICS := mesa
+TARGET_GRAPHICS_EGL := mesa
+TARGET_GRAPHICS_VULKAN := mesa
+TARGET_GRAPHICS_ALLOCATOR_HAL := gralloc_gbm_mesa
+TARGET_GRAPHICS_COMPOSER_HAL := drm_hwcomposer
+BOARD_MESA3D_USES_MESON_BUILD := true
+BOARD_MESA3D_GALLIUM_DRIVERS := panfrost kmsro
+BOARD_MESA3D_VULKAN_DRIVERS := panfrost
+-include device/mainline/common/optional/mesa/board.mk
+-include device/mainline/common/optional/drm_hwcomposer/board.mk
+-include device/mainline/common/optional/gralloc_gbm_mesa/board.mk
+endif
 
 # Partitions
 BOARD_FLASH_BLOCK_SIZE := 262144 # BOARD_KERNEL_PAGESIZE * 64
