@@ -148,26 +148,39 @@ PRODUCT_COPY_FILES += \
 
 
 # Display
-PRODUCT_PACKAGES += \
-    android.hardware.graphics.composer@2.3-service \
-    android.hardware.memtrack-service.mediatek
+TARGET_USES_PANFROST ?= true
 
 PRODUCT_PACKAGES += \
-    android.hardware.graphics.allocator@4.0.vendor \
-    android.hardware.graphics.mapper@4.0.vendor \
+    android.hardware.memtrack-service.mediatek \
     libion.vendor \
     libui.vendor \
-    libdrm.vendor 
-
-PRODUCT_PACKAGES += \
+    libdrm.vendor \
     ANGLE
 
-TARGET_USES_PANFROST ?= true
 ifeq ($(TARGET_USES_PANFROST),true)
+PRODUCT_SOONG_NAMESPACES += \
+    device/mainline/common \
+    hardware/mainline/common
+
+TARGET_GRAPHICS := mesa
+TARGET_GRAPHICS_EGL := mesa
+TARGET_GRAPHICS_VULKAN := mesa
+TARGET_GRAPHICS_ALLOCATOR_HAL := gralloc_gbm_mesa
+TARGET_GRAPHICS_COMPOSER_HAL := drm_hwcomposer
+
+-include device/mainline/common/optional/mesa/product.mk
+-include device/mainline/common/optional/drm_hwcomposer/product.mk
+-include device/mainline/common/optional/gralloc_gbm_mesa/product.mk
+
 PRODUCT_VENDOR_PROPERTIES += \
     ro.hardware.egl=mesa \
     ro.hardware.vulkan=panfrost
 else
+PRODUCT_PACKAGES += \
+    android.hardware.graphics.composer@2.3-service \
+    android.hardware.graphics.allocator@4.0.vendor \
+    android.hardware.graphics.mapper@4.0.vendor
+
 PRODUCT_VENDOR_PROPERTIES += \
     ro.hardware.egl=mali \
     ro.hardware.vulkan=mali
