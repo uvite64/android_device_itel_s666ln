@@ -235,8 +235,5 @@ WIFI_HAL_INTERFACE_COMBINATIONS += ,{{{STA}, 1}, {{P2P}, 1}}
 WIFI_HAL_INTERFACE_COMBINATIONS += ,{{{STA}, 1}, {{NAN}, 1}}
 WIFI_HIDL_UNIFIED_SUPPLICANT_SERVICE_RC_ENTRY := true
 
-# Workaround to make lineage's soong generator work
-TARGET_KERNEL_SOURCE := $(COMMON_GKI_PATH)/kernel-headers
-
 # Inherit the proprietary files
 include vendor/itel/S666LN/BoardConfigVendor.mk
