@@ -162,6 +162,7 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     ANGLE
 
+TARGET_USES_PANFROST ?= true
 ifeq ($(TARGET_USES_PANFROST),true)
 PRODUCT_VENDOR_PROPERTIES += \
     ro.hardware.egl=mesa \
