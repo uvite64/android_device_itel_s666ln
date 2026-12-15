@@ -109,7 +109,7 @@ TARGET_GRAPHICS_VULKAN := mesa
 TARGET_GRAPHICS_ALLOCATOR_HAL := gralloc_gbm_mesa
 TARGET_GRAPHICS_COMPOSER_HAL := drm_hwcomposer
 BOARD_MESA3D_USES_MESON_BUILD := true
-BOARD_MESA3D_GALLIUM_DRIVERS := panfrost kmsro
+BOARD_MESA3D_GALLIUM_DRIVERS := panfrost
 BOARD_MESA3D_VULKAN_DRIVERS := panfrost
 -include device/mainline/common/optional/mesa/board.mk
 -include device/mainline/common/optional/drm_hwcomposer/board.mk
