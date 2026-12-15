@@ -30,6 +30,12 @@
     "branch": "lineage-24.0"
   },
   {
+    "remote": "github",
+    "repository": "MillenniumOSS/android_hardware_millennium",
+    "target_path": "hardware/millennium",
+    "branch": "seventeen"
+  },
+  {
     "repository": "android_external_mesa",
     "target_path": "external/mesa",
     "branch": "lineage-24.0"
