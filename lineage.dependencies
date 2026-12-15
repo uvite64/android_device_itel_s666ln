@@ -16,5 +16,32 @@
     "repository": "uvite64/device_mediatek_sepolicy_vndr",
     "target_path": "device/mediatek/sepolicy_vndr",
     "branch": "seventeen"
+  },
+  {
+    "remote": "github",
+    "repository": "MillenniumOSS/android_device_mainline_common",
+    "target_path": "device/mainline/common",
+    "branch": "lineage-24.0"
+  },
+  {
+    "remote": "github",
+    "repository": "MillenniumOSS/android_hardware_mainline_common",
+    "target_path": "hardware/mainline/common",
+    "branch": "lineage-24.0"
+  },
+  {
+    "repository": "android_external_mesa",
+    "target_path": "external/mesa",
+    "branch": "lineage-24.0"
+  },
+  {
+    "repository": "android_external_drm_hwcomposer-upstream",
+    "target_path": "external/drm_hwcomposer-upstream",
+    "branch": "lineage-24.0"
+  },
+  {
+    "repository": "android_external_minigbm-upstream",
+    "target_path": "external/minigbm-upstream",
+    "branch": "lineage-24.0"
   }
 ]
