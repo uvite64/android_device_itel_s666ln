@@ -290,6 +290,15 @@ PRODUCT_PACKAGES += \
     libnetutils.vendor
 
 # Keymint
+ifeq ($(TARGET_USES_PANFROST),true)
+TARGET_SECURITY_KEYMINT_HAL := default
+-include device/mainline/common/optional/keymint-hal_default/product.mk
+else
+PRODUCT_VENDOR_PROPERTIES += \
+    ro.vendor.mtk_tee_gp_support=1 \
+    ro.vendor.mtk_trustonic_tee_support=1
+endif
+
 PRODUCT_PACKAGES += \
     android.hardware.security.keymint-V1-ndk.vendor:64 \
     android.hardware.security.secureclock-V1-ndk.vendor:64 \

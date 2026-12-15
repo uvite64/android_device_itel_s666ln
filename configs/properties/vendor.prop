@@ -327,10 +327,6 @@ ro.surface_flinger.vsync_sf_event_phase_offset_ns=-10933333
 ro.soc.manufacturer=MediaTek
 ro.soc.model=MT6789V/CD
 
-# TEE
-ro.vendor.mtk_tee_gp_support=1
-ro.vendor.mtk_trustonic_tee_support=1
-
 # USB
 vendor.usb.controller=musb-hdrc.2.auto
 
