@@ -125,8 +125,8 @@ TARGET_SCREEN_WIDTH := 720
 
 # Boot control HAL
 PRODUCT_PACKAGES += \
-    android.hardware.boot-service.mediatek \
-    android.hardware.boot-service.mediatek_recovery
+    com.android.hardware.boot \
+    android.hardware.boot-service.default_recovery
 
 # Camera
 PRODUCT_PACKAGES += \
